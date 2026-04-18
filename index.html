@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Elizabeth Poku | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy:    #0D1F3C;
+    --teal:    #1A6B72;
+    --gold:    #C9974A;
+    --cream:   #F6F1E9;
+    --white:   #FFFFFF;
+    --light:   #EAF2F3;
+    --mid:     #8A9BAE;
+    --text:    #1C2B3A;
+    --card-bg: #FFFFFF;
+    --shadow:  0 4px 32px rgba(13,31,60,0.10);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── SPLASH SCREEN ── */
+  #splash {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--navy);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 1rem;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  #splash-line {
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width 1.2s ease;
+    margin-bottom: 0.5rem;
+  }
+
+  #splash-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 300;
+    color: var(--white);
+    letter-spacing: 0.12em;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease 0.6s, transform 1s ease 0.6s;
+  }
+  #splash-name.visible { opacity: 1; transform: translateY(0); }
+
+  #splash-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(0.85rem, 2vw, 1.05rem);
+    font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.8s ease 1.4s;
+  }
+  #splash-title.visible { opacity: 1; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13,31,60,0.96);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 4vw;
+    box-shadow: 0 2px 20px rgba(13,31,60,0.2);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--mid);
+    text-decoration: none;
+    font-size: 0.88rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy) 0%, #163050 60%, #1A6B72 100%);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 6vw 4rem;
+    gap: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 80% 20%, rgba(201,151,74,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 10% 80%, rgba(26,107,114,0.2) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-geo {
+    position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(201,151,74,0.18);
+    pointer-events: none;
+  }
+  .hero-geo::after {
+    content: '';
+    position: absolute; inset: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,151,74,0.1);
+  }
+
+  .hero-text { position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(201,151,74,0.15);
+    color: var(--gold);
+    border: 1px solid rgba(201,151,74,0.4);
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  .hero-name strong { font-weight: 700; color: var(--gold); }
+  .hero-subtitle {
+    font-size: 1.05rem;
+    color: #9BBFD0;
+    line-height: 1.6;
+    max-width: 480px;
+    margin-bottom: 2rem;
+  }
+  .hero-meta {
+    display: flex; gap: 1.5rem; flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .hero-meta-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    color: var(--mid); font-size: 0.88rem;
+  }
+  .hero-meta-item .icon { color: var(--gold); font-size: 1rem; }
+
+  .btn-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    padding: 0.75rem 1.8rem;
+    border-radius: 4px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.25s;
+    border: none;
+    display: inline-block;
+  }
+  .btn-primary { background: var(--gold); color: var(--navy); }
+  .btn-primary:hover { background: #e0ab58; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,151,74,0.35); }
+  .btn-outline { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.35); }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-content: center;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 1.5rem;
+    backdrop-filter: blur(4px);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .stat-card:hover { border-color: rgba(201,151,74,0.4); transform: translateY(-4px); }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-label { color: #9BBFD0; font-size: 0.82rem; letter-spacing: 0.05em; }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 6vw; }
+  .section-header { text-align: center; margin-bottom: 3.5rem; }
+  .section-tag {
+    display: inline-block;
+    color: var(--teal);
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.15;
+  }
+  .section-divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+    margin: 1rem auto 0;
+    border-radius: 2px;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .about-portrait {
+    position: relative;
+  }
+  .portrait-box {
+    width: 100%;
+    padding-top: 110%;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .portrait-box::after {
+    content: 'EP';
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem; font-weight: 300;
+    color: rgba(255,255,255,0.15);
+  }
+  .portrait-badge {
+    position: absolute;
+    bottom: -1rem; right: -1rem;
+    background: var(--gold);
+    color: var(--navy);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    line-height: 1.4;
+  }
+  .portrait-badge span { display: block; font-size: 1.6rem; font-family: 'Cormorant Garamond', serif; }
+
+  .about-content {}
+  .about-content p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #3a4a5c;
+    margin-bottom: 1.2rem;
+  }
+  .about-langs {
+    display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;
+  }
+  .lang-chip {
+    background: var(--light);
+    border: 1.5px solid var(--teal);
+    color: var(--teal);
+    border-radius: 50px;
+    padding: 0.35rem 1rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--cream); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 1.2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .skill-pill {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    display: flex; align-items: center; gap: 0.8rem;
+    box-shadow: 0 2px 12px rgba(13,31,60,0.06);
+    border-left: 4px solid var(--teal);
+    transition: transform 0.25s, box-shadow 0.25s;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--navy);
+  }
+  .skill-pill:hover { transform: translateX(4px); box-shadow: 0 4px 20px rgba(13,31,60,0.1); }
+  .skill-pill .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--gold); flex-shrink: 0;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--white); }
+  .timeline { max-width: 800px; margin: 0 auto; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 20px; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(to bottom, var(--teal), var(--gold));
+    border-radius: 2px;
+  }
+  .timeline-item {
+    padding-left: 60px;
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+  .timeline-dot {
+    position: absolute; left: 11px; top: 6px;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--navy);
+    border: 3px solid var(--gold);
+    z-index: 1;
+  }
+  .timeline-card {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 16px rgba(13,31,60,0.07);
+    border: 1px solid rgba(13,31,60,0.06);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .timeline-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .timeline-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
+  .timeline-role { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; color: var(--navy); }
+  .timeline-company { font-size: 0.85rem; font-weight: 600; color: var(--teal); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.8rem; }
+  .timeline-date {
+    background: var(--navy);
+    color: var(--white);
+    font-size: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 50px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .timeline-bullets { list-style: none; }
+  .timeline-bullets li {
+    padding: 0.3rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+    font-size: 0.9rem;
+    color: #3a4a5c;
+    line-height: 1.5;
+  }
+  .timeline-bullets li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--gold);
+    font-size: 0.8rem;
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--navy); }
+  #education .section-title { color: var(--white); }
+  #education .section-tag { color: var(--gold); }
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .edu-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 2rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .edu-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .edu-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .edu-degree { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: var(--white); margin-bottom: 0.4rem; }
+  .edu-school { color: var(--gold); font-size: 0.85rem; font-weight: 500; margin-bottom: 0.3rem; }
+  .edu-year { color: var(--mid); font-size: 0.8rem; }
+
+  /* ── CAPSTONE ── */
+  #capstone { background: var(--cream); }
+  .capstone-intro {
+    max-width: 750px;
+    margin: 0 auto 3rem;
+    text-align: center;
+    font-size: 1rem;
+    color: #3a4a5c;
+    line-height: 1.8;
+  }
+  .capstone-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .capstone-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 2rem;
+    box-shadow: 0 2px 16px rgba(13,31,60,0.07);
+    border-top: 4px solid var(--teal);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .capstone-card:nth-child(2) { border-top-color: var(--navy); }
+  .capstone-card:nth-child(3) { border-top-color: var(--gold); }
+  .capstone-card:nth-child(4) { border-top-color: #2E9E8A; }
+  .capstone-card:nth-child(5) { border-top-color: #C94A4A; }
+  .capstone-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+  .capstone-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 0.6rem;
+  }
+  .capstone-card:nth-child(2) .capstone-label { color: var(--navy); }
+  .capstone-card:nth-child(3) .capstone-label { color: var(--gold); }
+  .capstone-card:nth-child(4) .capstone-label { color: #2E9E8A; }
+  .capstone-card:nth-child(5) .capstone-label { color: #C94A4A; }
+  .capstone-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.8rem;
+  }
+  .capstone-text { font-size: 0.9rem; color: #3a4a5c; line-height: 1.7; }
+  .capstone-badge {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    font-size: 1.4rem;
+  }
+  .capstone-org {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 50px;
+    padding: 0.5rem 1.2rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin: 0 auto 2.5rem;
+    display: flex;
+    width: fit-content;
+    margin: 0 auto 2.5rem;
+  }
+
+  /* ── TECH ── */
+  #tech { background: var(--white); }
+  .tech-flex {
+    display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; max-width: 900px; margin: 0 auto;
+  }
+  .tech-tag {
+    background: var(--light);
+    color: var(--navy);
+    border-radius: 8px;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    border: 1.5px solid rgba(26,107,114,0.2);
+    transition: all 0.2s;
+  }
+  .tech-tag:hover { background: var(--teal); color: var(--white); border-color: var(--teal); transform: translateY(-2px); }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: linear-gradient(135deg, var(--navy) 0%, #163050 60%, #1A6B72 100%);
+    text-align: center;
+  }
+  #contact .section-title { color: var(--white); }
+  #contact .section-tag { color: var(--gold); }
+  .contact-text { color: #9BBFD0; max-width: 500px; margin: 0 auto 2.5rem; line-height: 1.7; }
+  .contact-cards {
+    display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem;
+  }
+  .contact-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 1.2rem 2rem;
+    color: var(--white);
+    font-size: 0.9rem;
+    transition: border-color 0.3s;
+  }
+  .contact-card:hover { border-color: var(--gold); }
+  .contact-card .label { color: var(--gold); font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.3rem; }
+  .footer-note { color: var(--mid); font-size: 0.8rem; margin-top: 3rem; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    #hero { grid-template-columns: 1fr; padding-top: 6rem; }
+    .hero-stats { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .portrait-box { padding-top: 60%; max-width: 300px; }
+    nav { padding: 0.8rem 4vw; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.78rem; }
+    section { padding: 4rem 5vw; }
+  }
+
+  /* Fade in sections */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div id="splash-line"></div>
+  <div id="splash-name">Elizabeth Poku</div>
+  <div id="splash-title">Administrative Officer &nbsp;·&nbsp; Health Informatics</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">E<span>.</span>Poku</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#capstone">Capstone</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-geo"></div>
+  <div class="hero-text fade-up">
+    <div class="hero-tag">Open to Relocation · Columbus, Ohio</div>
+    <h1 class="hero-name">Hello, I'm<br><strong>Elizabeth Poku</strong></h1>
+    <p class="hero-subtitle">Administrative Officer &amp; Operations Specialist with 8+ years supporting senior leadership, multinational projects, and public institutions across structured, multicultural environments.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><span class="icon">✉</span> eliopoku50@gmail.com</div>
+      <div class="hero-meta-item"><span class="icon">📞</span> 203-685-2948</div>
+      <div class="hero-meta-item"><span class="icon">🌐</span> English &amp; French Fluent</div>
+    </div>
+    <div class="btn-row">
+      <a href="#contact" class="btn btn-primary">Get In Touch</a>
+      <a href="#experience" class="btn btn-outline">View Experience</a>
+    </div>
+  </div>
+
+  <div class="hero-stats fade-up">
+    <div class="stat-card">
+      <div class="stat-num">8+</div>
+      <div class="stat-label">Years of Experience</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Major Institutions</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Fluent Languages</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">MS</div>
+      <div class="stat-label">Health Informatics '26</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header fade-up">
+    <div class="section-tag">Who I Am</div>
+    <h2 class="section-title">About Me</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="about-grid fade-up">
+    <div class="about-portrait">
+      <div class="portrait-box"></div>
+      <div class="portrait-badge">
+        <span>8+</span>Years<br>Experience
+      </div>
+    </div>
+    <div class="about-content">
+      <p>I am a dynamic and detail-oriented Administrative Professional with over eight years of progressive experience supporting senior leadership, multinational initiatives, and public institutions across structured, multicultural environments. My career spans three distinguished organizations in Ghana — Geodrill Ghana Limited, the Ghana Statistical Service, and the Factories Inspectorate — where I consistently delivered seamless operational and executive support.</p>
+      <p>Currently pursuing a Master of Science in Health Informatics (expected May 2026), I am bridging my strong administrative foundation with data-driven skills to contribute meaningfully to health systems and organizational strategy. I hold a Bachelor of Arts in Political Science and French from the University of Ghana and completed a French Language &amp; Culture Program at the Université de Toulouse, France.</p>
+      <p>Bilingual in English and French, I bring strong intercultural communication skills, a meticulous eye for documentation and compliance, and a genuine passion for driving organizational effectiveness through thoughtful systems and people-centered approaches. I am open to relocation and eager to contribute to impactful, mission-driven organizations globally.</p>
+      <div class="about-langs">
+        <span class="lang-chip">🇬🇧 English — Fluent</span>
+        <span class="lang-chip">🇫🇷 French — Fluent</span>
+        <span class="lang-chip">📍 Columbus, Ohio</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header fade-up">
+    <div class="section-tag">What I Do</div>
+    <h2 class="section-title">Core Skills</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="skills-grid fade-up">
+    <div class="skill-pill"><span class="dot"></span>Office &amp; Administrative Management</div>
+    <div class="skill-pill"><span class="dot"></span>Executive &amp; Program Support</div>
+    <div class="skill-pill"><span class="dot"></span>Event &amp; Cultural Program Coordination</div>
+    <div class="skill-pill"><span class="dot"></span>Records &amp; Documentation Management</div>
+    <div class="skill-pill"><span class="dot"></span>Scheduling &amp; Calendar Coordination</div>
+    <div class="skill-pill"><span class="dot"></span>Procurement &amp; Vendor Liaison</div>
+    <div class="skill-pill"><span class="dot"></span>Stakeholder Communication</div>
+    <div class="skill-pill"><span class="dot"></span>Travel &amp; Logistics Coordination</div>
+    <div class="skill-pill"><span class="dot"></span>Report Writing &amp; Correspondence</div>
+    <div class="skill-pill"><span class="dot"></span>Data Management &amp; Quality Assurance</div>
+    <div class="skill-pill"><span class="dot"></span>Microsoft Office Suite &amp; Digital Tools</div>
+    <div class="skill-pill"><span class="dot"></span>Cross-Cultural Communication</div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header fade-up">
+    <div class="section-tag">My Journey</div>
+    <h2 class="section-title">Work Experience</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="timeline fade-up">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-header">
+          <div class="timeline-role">Stores &amp; Administrative Assistant</div>
+          <span class="timeline-date">Oct 2021 – Jul 2024</span>
+        </div>
+        <div class="timeline-company">Geodrill Ghana Limited</div>
+        <ul class="timeline-bullets">
+          <li>Managed daily administrative operations ensuring compliance with organizational policies and audit standards.</li>
+          <li>Coordinated procurement documentation, purchase orders and logistics processes.</li>
+          <li>Maintained structured filing and digital record systems improving document accessibility and efficiency.</li>
+          <li>Liaised with suppliers, internal departments and logistics partners to ensure timely operational support.</li>
+          <li>Supported inventory administration using Microsoft Dynamics GP.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-header">
+          <div class="timeline-role">Administrative &amp; Project Support Officer</div>
+          <span class="timeline-date">Jan 2018 – Dec 2021</span>
+        </div>
+        <div class="timeline-company">Ghana Statistical Service</div>
+        <ul class="timeline-bullets">
+          <li>Provided administrative and operational support across large-scale national programs.</li>
+          <li>Coordinated meetings, reports, correspondence and stakeholder communication.</li>
+          <li>Supported logistics and administrative planning for nationwide field operations.</li>
+          <li>Managed asset documentation and ensured accountability processes.</li>
+          <li>Maintained accurate records supporting project transparency and efficiency.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-card">
+        <div class="timeline-header">
+          <div class="timeline-role">Personal Assistant to Project Director</div>
+          <span class="timeline-date">Jan 2015 – Dec 2017</span>
+        </div>
+        <div class="timeline-company">Factories Inspectorate</div>
+        <ul class="timeline-bullets">
+          <li>Managed executive schedules, meetings and international travel logistics.</li>
+          <li>Prepared reports, presentations and official correspondence.</li>
+          <li>Organized workshops, stakeholder meetings and institutional events.</li>
+          <li>Maintained confidential documentation systems.</li>
+          <li>Acted as liaison between leadership and stakeholders.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header fade-up">
+    <div class="section-tag">Academic Background</div>
+    <h2 class="section-title">Education</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="edu-grid fade-up">
+    <div class="edu-card">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-degree">Master of Science – Health Informatics</div>
+      <div class="edu-school">Graduate School</div>
+      <div class="edu-year">Expected May 2026</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon">📖</div>
+      <div class="edu-degree">Bachelor of Arts – Political Science &amp; French</div>
+      <div class="edu-school">University of Ghana</div>
+      <div class="edu-year">Completed</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon">🇫🇷</div>
+      <div class="edu-degree">French Language &amp; Culture Program</div>
+      <div class="edu-school">Université de Toulouse, France</div>
+      <div class="edu-year">Completed</div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPSTONE -->
+<section id="capstone">
+  <div class="section-header fade-up">
+    <div class="section-tag">Capstone Project</div>
+    <h2 class="section-title">HW Dental — Patient Acquisition Analysis</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="capstone-intro fade-up">
+    A data-driven Health Informatics capstone examining patient acquisition patterns across multiple dental branches to unlock smarter, more targeted marketing strategies.
+  </div>
+  <div class="capstone-org fade-up">
+    🦷 &nbsp; HW Dental — Multi-Branch Patient Acquisition Study
+  </div>
+  <div class="capstone-grid fade-up">
+
+    <div class="capstone-card">
+      <div class="capstone-badge">⚠️</div>
+      <div class="capstone-label">Problem</div>
+      <div class="capstone-title">Lack of Marketing Visibility</div>
+      <p class="capstone-text">HW Dental is experiencing rapid growth across multiple branches but lacks clear visibility into which marketing channels, patient segments, and geographic areas are most effective in driving patient acquisition, leading to potential inefficiencies in marketing strategy.</p>
+    </div>
+
+    <div class="capstone-card">
+      <div class="capstone-badge">📊</div>
+      <div class="capstone-label">Data</div>
+      <div class="capstone-title">4,546-Patient Dataset</div>
+      <p class="capstone-text">The analysis uses a dataset of 4,546 new patients across four branches, including demographic, insurance, referral, and geographic information, providing a comprehensive view of patient acquisition patterns.</p>
+    </div>
+
+    <div class="capstone-card">
+      <div class="capstone-badge">🗺️</div>
+      <div class="capstone-label">Journey</div>
+      <div class="capstone-title">Feature Engineering &amp; Analysis</div>
+      <p class="capstone-text">The data will be cleaned, standardized, and enhanced through feature engineering (e.g., age, Medicaid indicator, referral grouping), followed by exploratory and comparative analysis across branches, channels, and segments to identify patterns and gaps.</p>
+    </div>
+
+    <div class="capstone-card">
+      <div class="capstone-badge">💡</div>
+      <div class="capstone-label">Solution</div>
+      <div class="capstone-title">Targeted Recommendations</div>
+      <p class="capstone-text">Based on the insights, targeted recommendations will be developed to optimize marketing channel allocation, improve outreach to key populations, and focus efforts on high-potential geographic areas.</p>
+    </div>
+
+    <div class="capstone-card">
+      <div class="capstone-badge">📈</div>
+      <div class="capstone-label">Impact</div>
+      <div class="capstone-title">Data-Driven Growth</div>
+      <p class="capstone-text">These actions will enable HW Dental to improve patient acquisition efficiency, better reach target populations, and support sustainable, data-driven growth across its locations.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- TECH SKILLS -->
+<section id="tech">
+  <div class="section-header fade-up">
+    <div class="section-tag">Technical Toolkit</div>
+    <h2 class="section-title">Tools &amp; Technologies</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="tech-flex fade-up">
+    <span class="tech-tag">Microsoft Word</span>
+    <span class="tech-tag">Microsoft Excel</span>
+    <span class="tech-tag">Microsoft Outlook</span>
+    <span class="tech-tag">Microsoft PowerPoint</span>
+    <span class="tech-tag">Microsoft Dynamics GP</span>
+    <span class="tech-tag">ArcGIS</span>
+    <span class="tech-tag">Digital Records Systems</span>
+    <span class="tech-tag">Data Management</span>
+    <span class="tech-tag">Health Informatics</span>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header fade-up">
+    <div class="section-tag">Let's Connect</div>
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="section-divider"></div>
+  </div>
+  <p class="contact-text fade-up">I'm actively seeking opportunities in administrative operations, health informatics, and executive support. Whether you have a question or a potential collaboration, I'd love to hear from you.</p>
+  <div class="contact-cards fade-up">
+    <div class="contact-card">
+      <div class="label">Email</div>
+      eliopoku50@gmail.com
+    </div>
+    <div class="contact-card">
+      <div class="label">Phone</div>
+      203-685-2948
+    </div>
+    <div class="contact-card">
+      <div class="label">Location</div>
+      Columbus, Ohio (Open to Relocation)
+    </div>
+  </div>
+  <a href="mailto:eliopoku50@gmail.com" class="btn btn-primary fade-up">Send a Message</a>
+  <p class="footer-note">© 2025 Elizabeth Poku · Administrative Officer &amp; Health Informatics Professional</p>
+</section>
+
+<script>
+  // ── SPLASH TRANSITION (3 seconds) ──
+  window.addEventListener('DOMContentLoaded', () => {
+    const splash = document.getElementById('splash');
+    const line   = document.getElementById('splash-line');
+    const name   = document.getElementById('splash-name');
+    const title  = document.getElementById('splash-title');
+
+    // Animate line first
+    setTimeout(() => { line.style.width = '200px'; }, 100);
+    // Fade in name
+    setTimeout(() => { name.classList.add('visible'); }, 400);
+    // Fade in title
+    setTimeout(() => { title.classList.add('visible'); }, 900);
+    // Hide splash after 3 seconds
+    setTimeout(() => { splash.classList.add('hidden'); }, 3000);
+  });
+
+  // ── SCROLL FADE-UP ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
